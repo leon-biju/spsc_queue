@@ -51,6 +51,26 @@ public:
         return val;
     }
 
+    [[nodiscard]] bool empty() const {
+        const auto head { head_.load(std::memory_order_relaxed)};
+        const auto tail { tail_.load(std::memory_order_relaxed)};
+
+        if (head == tail) {
+            return true;
+        }
+        return false;
+    }
+
+    [[nodiscard]] bool full() const {
+        const auto head { head_.load(std::memory_order_relaxed) };
+        const auto tail { tail_.load(std::memory_order_relaxed) };
+
+        if (head + Capacity - tail == 0) {
+            return true;
+        }
+        return false;
+    }
+
 };
 
 #endif //SPSC_QUEUE_SPSC_QUEUE_H
